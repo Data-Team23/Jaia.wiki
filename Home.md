@@ -4,12 +4,12 @@
 
 
 
-###  TABELA CLIENTE
+###  1) TABELA CLIENTE
 - Armazena dados do cliente.
 
 | COLUNA | TIPO | CHAVE PRIMÁRIA | CHAVE ESTRANGEIRA | DESCRIÇÃO|
 | --- | --- | --- | --- | --- |
-| ID_CLI | number(2)| Sim | Não | Chave primária da tabela |
+| ID_CLI | number(4)| Sim | Não | Chave primária da tabela |
 | EMAIL_CLI| varchar(100)| Não | Não | Armazena o email do cliente |
 | NOME_CLI | varchar(100) | Não | Não | Armazena o nome do cliente |
 | CNPJ_CLI | number(14) | Não | Não | Armazena o cnpj do cliente |
@@ -21,7 +21,7 @@
 
 
 
-### TABELA DEPARTAMENTO
+### 2) TABELA DEPARTAMENTO
 - Armazena dados do Departamento.
 
 | COLUNA | TIPO | CHAVE PRIMÁRIA | CHAVE ESTRANGEIRA | DESCRIÇÃO|
@@ -31,7 +31,7 @@
 <br>
 
 
-### TABELA FUNCIONARIO
+### 3) TABELA FUNCIONARIO
 - Armazena dados do Funcionário.
 
 | COLUNA | TIPO | CHAVE PRIMÁRIA | CHAVE ESTRANGEIRA | DESCRIÇÃO|
@@ -46,17 +46,17 @@
 <br>
 
 
-### TABELA SOLICITAÇAO
+### 4) TABELA SOLICITAÇAO
 - Armazena dados de Solicitação.
 
 | COLUNA | TIPO | CHAVE PRIMÁRIA | CHAVE ESTRANGEIRA | DESCRIÇÃO|
 | --- | --- | --- | --- | --- |
-| ID_CLI | number(2)| Sim | Sim | Chave primária composta e estrangeira da tabela Cliente |
-| ID_REQ | number(2) | Sim | Sim | Chave primária composta e estrangeira da tabela Requisição |
+| ID_CLI | number(4) | Sim | Sim | Chave primária composta e estrangeira da tabela Cliente |
+| ID_REQ | number(4) | Sim | Sim | Chave primária composta e estrangeira da tabela Requisição |
 <br>
 
 
-### TABELA CHECKLIST
+### 5) TABELA CHECKLIST
 - Armazena dados de Checklist.
 
 | COLUNA | TIPO | CHAVE PRIMÁRIA | CHAVE ESTRANGEIRA | DESCRIÇÃO|
@@ -66,7 +66,7 @@
 <br>
 
 
-### TABELA ITEM CHECKLIST
+### 6) TABELA ITEM CHECKLIST
 - Armazena dados de Item Checklist.
 
 | COLUNA | TIPO | CHAVE PRIMÁRIA | CHAVE ESTRANGEIRA | DESCRIÇÃO|
@@ -77,7 +77,7 @@
 <br>
 
 
-### TABELA PERGUNTA
+### 7) TABELA PERGUNTA
 - Armazena dados de Pergunta.
 
 | COLUNA | TIPO | CHAVE PRIMÁRIA | CHAVE ESTRANGEIRA | DESCRIÇÃO|
@@ -89,7 +89,7 @@
 <br>
 
 
-### TABELA CHECKLIST PERGUNTA
+### 8) TABELA CHECKLIST PERGUNTA
 - Armazena dados das Perguntas do Checklist.
 
 | COLUNA | TIPO | CHAVE PRIMÁRIA | CHAVE ESTRANGEIRA | DESCRIÇÃO|
@@ -102,7 +102,7 @@
 
 
 
-### TABELA ADMINISTRADOR
+### 9) TABELA ADMINISTRADOR
 - Armazena dados do Administrador.
 
 | COLUNA | TIPO | CHAVE PRIMÁRIA | CHAVE ESTRANGEIRA | DESCRIÇÃO|
@@ -113,8 +113,22 @@
 | SENHA_ADM | varchar(200) | Não | Não | Armazena o senha do Adm |
 <br>
 
+### 10) TABELA REQUISICAO
+- Armazena dados da Requisição.
 
-### TABELA ORDEM SERVIÇO
+| COLUNA | TIPO | CHAVE PRIMÁRIA | CHAVE ESTRANGEIRA | DESCRIÇÃO|
+| --- | --- | --- | --- | --- |
+| ID_REQ | number(4)| Sim | Não | Chave primária da tabela |
+| NOME_REQ | varchar(50) | Não | Não | Armazena o nome da Requisição |
+| INSPECAO_REQ | varchar(20) | Não | Não | Armazena o nome da Inspeção |
+| DESCRICAO_REQ | varchar(200) | Não | Não | Armazena a descrição da Requisição |
+| STATUS_REQ | varchar(20) | Não | Não | Armazena o status da Requisição |
+| DATA_ABERTURA_REQ | date | Não | Não | Armazena o data da Requisição |
+<br>
+
+
+
+### 11) TABELA ORDEM SERVIÇO
 - Armazena dados da Ordem de Serviço.
 
 | COLUNA | TIPO | CHAVE PRIMÁRIA | CHAVE ESTRANGEIRA | DESCRIÇÃO|
@@ -124,6 +138,6 @@
 | TIPO_INSPECAO | varchar(50) | Não | Não | Armazena o nome da Inspeção |
 | STATUS_ORDEM | varchar(10) | Não | Não | Armazena o nome da Inspeção |
 | ID_SUPERVISOR | number(2) | Não | Sim | Armazena o ID do supervisor |
-| ID_CLI | number(2) | Não | Sim | Armazena o ID do cliente |
+| ID_CLI | number(4) | Não | Sim | Armazena o ID do cliente |
 | ID_CHECK | number(2) | Não | Sim | Armazena o ID do Checklist |
 <br>
